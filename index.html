@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спанч Боб — Визитка</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем шрифт Manrope, как на твоем дизайне -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">SB</span>
+            <span class="logo-text">SPONGEBOB</span>
+        </div>
+        <nav class="nav">
+            <a href="#about">О персонаже</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#features">Особенности</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="burger" id="burger">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="subtitle">ГЛАВНЫЙ ОПТИМИСТ БИКИНИ БОТТОМ</p>
+            <h1>Спанч<br>Боб</h1>
+            <p class="quote">«Я готов! Я готов!»</p>
+            <a href="#about" class="btn">Узнать больше →</a>
+        </div>
+        <div class="hero-image">
+            <!-- Замени spongebob-main.jpg на название твоей картинки -->
+            <img src="images/spongebob-main2.jpg" alt="Спанч Боб">
+        </div>
+    </section>
+
+    <!-- О ПЕРСОНАЖЕ -->
+    <section id="about" class="section">
+        <p class="section-subtitle">О ПЕРСОНАЖЕ</p>
+        <h2>Кто такой Спанч Боб?</h2>
+        <p class="section-desc">Самый жизнерадостный житель океана, который превращает каждый день в большое приключение.</p>
+        
+        <div class="cards-grid">
+            <div class="card">
+                <span class="card-num">01</span>
+                <h3>Дом-ананас</h3>
+                <p>Живет на Конк-стрит, 124 — в самом узнаваемом доме Бикини Боттом.</p>
+            </div>
+            <div class="card">
+                <span class="card-num">02</span>
+                <h3>Красти Краб</h3>
+                <p>Готовит лучшие крабсбургеры и по-настоящему любит свою работу.</p>
+            </div>
+            <div class="card">
+                <span class="card-num">03</span>
+                <h3>Друг Патрик</h3>
+                <p>Всегда находит время для приключений со своим лучшим другом.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section id="gallery" class="section">
+        <p class="section-subtitle">ГАЛЕРЕЯ</p>
+        <h2>Шесть моментов</h2>
+        
+        <div class="gallery-grid">
+            <img src="images/1.png" alt="Дом, сладкий ананас" class="gallery-img">
+            <img src="images/2.png" alt="Лучший повар" class="gallery-img">
+            <img src="images/3.png" alt="Друзья навсегда" class="gallery-img">
+            <img src="images/4.png" alt="Магия пузырей" class="gallery-img">
+            <img src="images/5.png" alt="Охота на медуз" class="gallery-img">
+            <img src="images/6.png" alt="Работник месяца" class="gallery-img">
+        </div>
+    </section>
+
+    <!-- ОСОБЕННОСТИ -->
+    <section id="features" class="section features-section">
+        <div class="features-text">
+            <p class="section-subtitle">ОСОБЕННОСТИ</p>
+            <h2>Его<br>суперсилы</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item"><span>01</span> Мастер пузырей</div>
+            <div class="feature-item"><span>02</span> Повар года</div>
+            <div class="feature-item"><span>03</span> Любит медуз</div>
+            <div class="feature-item"><span>04</span> Лучший друг</div>
+        </div>
+    </section>
+
+    <!-- ФОРМА -->
+    <section id="contacts" class="section form-section">
+        <div class="form-text">
+            <p class="section-subtitle">ФОРМА ОБРАТНОЙ СВЯЗИ</p>
+            <h2>Написать в<br>Бикини Боттом</h2>
+            <p class="section-desc">Сообщение обязательно доплывёт до ананаса.</p>
+        </div>
+        
+        <form class="contact-form" action="https://formspree.io/f/xaeordly" method="POST">
+            <div class="input-group">
+                <label>ИМЯ</label>
+                <input type="text" name="name" placeholder="Имя" required>
+            </div>
+            <div class="input-group">
+                <label>EMAIL</label>
+                <input type="email" name="email" placeholder="hello@ocean.com" required>
+            </div>
+            <div class="input-group full-width">
+                <label>СООБЩЕНИЕ</label>
+                <textarea name="message" placeholder="Напишите пару слов" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn">Отправить →</button>
+        </form>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="logo">
+            <span class="logo-icon">SB</span>
+            <span class="logo-text">SPONGEBOB</span>
+        </div>
+        <p>© 2026 Визитка Спанч Боба</p>
+        <a href="#" class="to-top">Наверх ↑</a>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ГАЛЕРЕИ -->
+    <div class="modal" id="modal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
