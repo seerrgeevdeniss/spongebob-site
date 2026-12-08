@@ -1,18 +1,17 @@
-document.addEventListener('DOMContentLoaded', () => {
+// Ждем полной загрузки страницы
+window.addEventListener('load', () => {
     
     // 1. Бургер-меню
     const burger = document.getElementById('burger');
     const nav = document.getElementById('nav');
     if (burger && nav) {
-        burger.addEventListener('click', () => {
-            nav.classList.toggle('active');
-        });
+        burger.addEventListener('click', () => nav.classList.toggle('active'));
         document.querySelectorAll('.nav a').forEach(link => {
             link.addEventListener('click', () => nav.classList.remove('active'));
         });
     }
 
-    // 2. Плавная прокрутка
+    // 2. Плавная прокрутка (дополнительно к CSS)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
@@ -40,209 +39,151 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
     }
 
-    // 4. Выбор эпизодов
-    const episodeBtns = document.querySelectorAll('.episode-btn');
-    const episodeInfos = document.querySelectorAll('.episode-info');
-    if (episodeBtns.length > 0) {
-        episodeBtns.forEach(btn => {
+    // 4. Эпизоды (ИСПРАВЛЕНО)
+    const epBtns = document.querySelectorAll('.episode-btn');
+    const epInfos = document.querySelectorAll('.episode-info');
+    
+    if (epBtns.length > 0) {
+        epBtns.forEach((btn, index) => {
             btn.addEventListener('click', () => {
-                episodeBtns.forEach(b => b.classList.remove('active'));
-                episodeInfos.forEach(info => info.classList.remove('active'));
-                btn.classList.add('active');
+                // Убираем active у всех
+                epBtns.forEach(b => b.classList.remove('active'));
+                epInfos.forEach(info => info.classList.remove('active'));
                 
-                const targetId = 'ep-' + btn.getAttribute('data-episode');
-                const targetInfo = document.getElementById(targetId);
-                if (targetInfo) targetInfo.classList.add('active');
+                // Добавляем active текущей кнопке и блоку
+                btn.classList.add('active');
+                if (epInfos[index]) {
+                    epInfos[index].classList.add('active');
+                }
             });
         });
     }
 
-    // 5. ОЗВУЧКА ФРАЗ (ИСПРАВЛЕНА ДЛЯ МОБИЛОК)
-    const voices = {
-        spongebob: { text: 'Я готов! Я готов!', pitch: 1.5, rate: 1.2 },
-        patrick: { text: 'Нужно пойти сдаться!', pitch: 0.8, rate: 0.9 },
-        squidward: { text: 'Какой же идиот в три часа ночи ест?!', pitch: 0.9, rate: 0.8 },
-        mrkrabs: { text: 'Я люблю деньги!', pitch: 1.1, rate: 0.7 }
-    };
-
-    // Проверяем поддержку API
+    // 5. Озвучка фраз (ЖЕСТКАЯ ФИКСАЦИЯ ДЛЯ МОБИЛОК)
     const synth = window.speechSynthesis;
-    let russianVoice = null;
-
-    // Ищем русский голос (в мобильных браузерах голоса грузятся асинхронно)
-    function loadVoices() {
-        const availableVoices = synth.getVoices();
-        russianVoice = availableVoices.find(voice => voice.lang.includes('ru'));
-    }
+    const phrases = [
+        { text: 'Я готов! Я готов!', pitch: 1.5, rate: 1.2 },
+        { text: 'Нужно пойти сдаться!', pitch: 0.8, rate: 0.9 },
+        { text: 'Какой же идиот в три часа ночи ест?!', pitch: 0.9, rate: 0.8 },
+        { text: 'Я люблю деньги!', pitch: 1.1, rate: 0.7 }
+    ];
 
     if (synth) {
-        synth.onvoiceschanged = loadVoices;
-        loadVoices(); // Пытаемся загрузить сразу
+        // В мобильных браузерах голоса подгружаются асинхронно. 
+        // Мы просто вызываем getVoices(), чтобы запустить этот процесс.
+        synth.getVoices(); 
     }
 
-    // Обработчик клика по фразе
-    document.querySelectorAll('.quote-card').forEach(card => {
+    document.querySelectorAll('.quote-card').forEach((card, index) => {
         card.addEventListener('click', () => {
-            const voiceType = card.getAttribute('data-voice');
-            const voiceData = voices[voiceType];
-            
-            if (!voiceData) return;
+            if (!synth) {
+                alert('Ваш браузер не поддерживает озвучку.');
+                return;
+            }
 
             // Визуальный эффект
             card.classList.add('speaking');
-            setTimeout(() => card.classList.remove('speaking'), 1500);
-            
-            if (synth) {
-                // На телефонах важно ОСТАНОВИТЬ предыдущую речь перед новой
-                synth.cancel();
-                
-                const utterance = new SpeechSynthesisUtterance(voiceData.text);
-                utterance.lang = 'ru-RU';
-                utterance.pitch = voiceData.pitch;
-                utterance.rate = voiceData.rate;
-                
-                // Привязываем русский голос, если он найден
-                if (russianVoice) {
-                    utterance.voice = russianVoice;
-                }
-                
-                // Небольшая задержка (10мс) нужна, чтобы мобильный браузер успел прогрузить cancel()
-                setTimeout(() => {
-                    synth.speak(utterance);
-                }, 10);
-            } else {
-                // Если синтез вообще не поддерживается
-                alert('Ваш браузер не поддерживает озвучку. Попробуйте открыть сайт в Chrome или Safari.');
-            }
+            setTimeout(() => card.classList.remove('speaking'), 1000);
+
+            const phrase = phrases[index];
+            if (!phrase) return;
+
+            // Принудительно очищаем очередь
+            synth.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(phrase.text);
+            utterance.lang = 'ru-RU';
+            utterance.pitch = phrase.pitch;
+            utterance.rate = phrase.rate;
+
+            // На мобильных очень важно подождать чуть-чуть после cancel()
+            setTimeout(() => {
+                synth.speak(utterance);
+            }, 100);
         });
     });
 
-    // 6. ВИКТОРИНА
+    // 6. Викторина
     const quizData = [
-        {
-            question: "Как ты обычно начинаешь свой день?",
-            options: [
-                { text: "С крика 'Я ГОТОВ!' и чашки кофе", type: "spongebob" },
-                { text: "Лежу в кровати до обеда", type: "patrick" },
-                { text: "Проверяю свои сбережения", type: "mrkrabs" },
-                { text: "Мечтаю, чтобы все от меня отстали", type: "squidward" }
-            ]
-        },
-        {
-            question: "Твой любимый вид спорта?",
-            options: [
-                { text: "Ловля медуз", type: "spongebob" },
-                { text: "Подводные камни (лежать на дне)", type: "patrick" },
-                { text: "Спорю с соседом по работе", type: "squidward" },
-                { text: "Подсчет денег", type: "mrkrabs" }
-            ]
-        },
-        {
-            question: "Что бы ты сделал, если нашел секретную формулу?",
-            options: [
-                { text: "Отдал бы мистеру Крабсу", type: "spongebob" },
-                { text: "Случайно использовал бы как подушку", type: "patrick" },
-                { text: "УКРАЛ БЫ ЕЕ И ЗАХВАТИЛ МИР!", type: "plankton" },
-                { text: "Проигнорировал бы", type: "squidward" }
-            ]
-        },
-        {
-            question: "Какое твое любимое занятие в свободное время?",
-            options: [
-                { text: "Пускать пузыри", type: "spongebob" },
-                { text: "Смотреть телевизор", type: "patrick" },
-                { text: "Играть на кларнете", type: "squidward" },
-                { text: "Искать способы заработать", type: "mrkrabs" }
-            ]
-        },
-        {
-            question: "Как ты относишься к работе?",
-            options: [
-                { text: "Обожаю! Работа — это веселье!", type: "spongebob" },
-                { text: "Работа? А что это?", type: "patrick" },
-                { text: "Ненавижу, но приходится", type: "squidward" },
-                { text: "Главное — чтобы платили", type: "mrkrabs" }
-            ]
-        }
+        { q: "Как ты обычно начинаешь свой день?", a: [{t:"С крика 'Я ГОТОВ!'", v:"spongebob"}, {t:"Лежу до обеда", v:"patrick"}, {t:"Проверяю сбережения", v:"mrkrabs"}, {t:"Хочу, чтоб отстали", v:"squidward"}] },
+        { q: "Твой любимый вид спорта?", a: [{t:"Ловля медуз", v:"spongebob"}, {t:"Лежать на дне", v:"patrick"}, {t:"Спорить с соседом", v:"squidward"}, {t:"Считать деньги", v:"mrkrabs"}] },
+        { q: "Нашел секретную формулу?", a: [{t:"Отдам Крабсу", v:"spongebob"}, {t:"Использую как подушку", v:"patrick"}, {t:"УКРАДУ!", v:"plankton"}, {t:"Проигнорирую", v:"squidward"}] },
+        { q: "Любимое занятие?", a: [{t:"Пускать пузыри", v:"spongebob"}, {t:"Смотреть ТВ", v:"patrick"}, {t:"Играть на кларнете", v:"squidward"}, {t:"Зарабатывать", v:"mrkrabs"}] },
+        { q: "Твое отношение к работе?", a: [{t:"Обожаю!", v:"spongebob"}, {t:"А что это?", v:"patrick"}, {t:"Ненавижу", v:"squidward"}, {t:"Главное — деньги", v:"mrkrabs"}] }
     ];
 
-    const characters = {
-        spongebob: { title: "Ты — Спанч Боб! 🧽", desc: "Ты невероятно позитивный, трудолюбивый и всегда готов помочь друзьям." },
-        patrick: { title: "Ты — Патрик! ⭐", desc: "Ты немного рассеянный, но очень добрый и веселый. Любишь поспать." },
-        mrkrabs: { title: "Ты — Мистер Крабс! 🦀", desc: "Ты деловой и практичный. Знаешь цену деньгам." },
-        squidward: { title: "Ты — Сквиртвард! 🦑", desc: "Ты интеллектуал, ценишь тишину и искусство." },
-        plankton: { title: "Ты — Планктон! 🦠", desc: "Ты амбициозный гений с большими планами." }
+    const chars = {
+        spongebob: { title: "Ты — Спанч Боб! 🧽", desc: "Позитивный и трудолюбивый." },
+        patrick: { title: "Ты — Патрик! ⭐", desc: "Добрый и любишь поспать." },
+        mrkrabs: { title: "Ты — Мистер Крабс! 🦀", desc: "Деловой и практичный." },
+        squidward: { title: "Ты — Сквиртвард! 🦑", desc: "Ценишь тишину и искусство." },
+        plankton: { title: "Ты — Планктон! 🦠", desc: "Амбициозный гений." }
     };
 
-    const quizContainer = document.getElementById('quizContainer');
-    const quizProgress = document.getElementById('quizProgress');
-    const quizQuestion = document.getElementById('quizQuestion');
-    const quizOptions = document.getElementById('quizOptions');
-    const quizResult = document.getElementById('quizResult');
+    let currentQ = 0;
+    let answers = [];
+    const container = document.getElementById('quizContainer');
+    const questionEl = document.getElementById('quizQuestion');
+    const optionsEl = document.getElementById('quizOptions');
+    const progressEl = document.getElementById('quizProgress');
+    const resultEl = document.getElementById('quizResult');
     const resultTitle = document.getElementById('resultTitle');
     const resultDesc = document.getElementById('resultDesc');
     const restartBtn = document.getElementById('restartQuiz');
 
-    if (quizContainer && quizQuestion) {
-        let currentQuestion = 0;
-        let userAnswers = [];
+    function renderQuiz() {
+        if (!container || !questionEl) return;
+        const data = quizData[currentQ];
+        if (!data) return;
 
-        function loadQuestion() {
-            const q = quizData[currentQuestion];
-            if (!q) return;
-            
-            if (quizProgress) quizProgress.textContent = `Вопрос ${currentQuestion + 1} из ${quizData.length}`;
-            quizQuestion.textContent = q.question;
-            quizOptions.innerHTML = '';
-            
-            q.options.forEach(option => {
-                const btn = document.createElement('button');
-                btn.className = 'quiz-btn';
-                btn.textContent = option.text;
-                btn.onclick = () => {
-                    userAnswers.push(option.type);
-                    currentQuestion++;
-                    if (currentQuestion < quizData.length) {
-                        loadQuestion();
-                    } else {
-                        showResult();
-                    }
-                };
-                quizOptions.appendChild(btn);
-            });
-        }
+        progressEl.textContent = `Вопрос ${currentQ + 1} из ${quizData.length}`;
+        questionEl.textContent = data.q;
+        optionsEl.innerHTML = '';
 
-        function showResult() {
-            quizContainer.style.display = 'none';
-            if (quizResult) quizResult.style.display = 'block';
-            
-            const counts = {};
-            let maxCount = 0;
-            let winType = '';
-            
-            userAnswers.forEach(type => {
-                counts[type] = (counts[type] || 0) + 1;
-                if (counts[type] > maxCount) {
-                    maxCount = counts[type];
-                    winType = type;
+        data.a.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-btn';
+            btn.textContent = opt.t;
+            btn.onclick = () => {
+                answers.push(opt.v);
+                currentQ++;
+                if (currentQ < quizData.length) {
+                    renderQuiz();
+                } else {
+                    showResult();
                 }
-            });
-            
-            const result = characters[winType] || characters.spongebob;
-            if (resultTitle) resultTitle.textContent = result.title;
-            if (resultDesc) resultDesc.textContent = result.desc;
-        }
+            };
+            optionsEl.appendChild(btn);
+        });
+    }
 
-        if (restartBtn) {
-            restartBtn.addEventListener('click', () => {
-                currentQuestion = 0;
-                userAnswers = [];
-                if (quizResult) quizResult.style.display = 'none';
-                quizContainer.style.display = 'block';
-                loadQuestion();
-            });
-        }
+    function showResult() {
+        container.style.display = 'none';
+        resultEl.style.display = 'block';
+        
+        const counts = {};
+        let max = 0, win = '';
+        answers.forEach(v => {
+            counts[v] = (counts[v] || 0) + 1;
+            if (counts[v] > max) { max = counts[v]; win = v; }
+        });
 
-        loadQuestion();
+        const res = chars[win] || chars.spongebob;
+        resultTitle.textContent = res.title;
+        resultDesc.textContent = res.desc;
+    }
+
+    if (restartBtn) {
+        restartBtn.addEventListener('click', () => {
+            currentQ = 0;
+            answers = [];
+            resultEl.style.display = 'none';
+            container.style.display = 'block';
+            renderQuiz();
+        });
+    }
+
+    if (container && questionEl) {
+        renderQuiz();
     }
 });

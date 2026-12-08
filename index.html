@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="images/icon.png" />
     <link rel="icon" type="image/png" href="images/icon.png" />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <link
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap"
       rel="stylesheet"
@@ -96,33 +96,34 @@
       <h2>Культовые эпизоды</h2>
       <p class="section-desc">Выбери эпизод, чтобы узнать о нём больше.</p>
 
-      <div class="episode-selector" id="episodeSelector">
-        <button class="episode-btn active" data-episode="pizza">Пицца для доставки</button>
-        <button class="episode-btn" data-episode="month">Работник месяца</button>
-        <button class="episode-btn" data-episode="band">Оркестр недоумков</button>
-        <button class="episode-btn" data-episode="chocolate">Шоколад с орешками</button>
+      <!-- Добавил ID для кнопок, чтобы скрипт точно их нашел -->
+      <div class="episode-selector">
+        <button class="episode-btn active" id="btn-ep-0">Пицца для доставки</button>
+        <button class="episode-btn" id="btn-ep-1">Работник месяца</button>
+        <button class="episode-btn" id="btn-ep-2">Оркестр недоумков</button>
+        <button class="episode-btn" id="btn-ep-3">Шоколад с орешками</button>
       </div>
 
-      <div class="episode-display" id="episodeDisplay">
-        <div class="episode-info active" id="ep-pizza">
+      <div class="episode-display">
+        <div class="episode-info active" id="ep-0">
           <h3>Пицца для доставки</h3>
           <p class="episode-meta">Сезон 1, Эпизод 1</p>
           <p>Спанч Боб и Сквиртвард отправляются в долгую поездку, чтобы доставить пиццу. Классика, с которой всё началось.</p>
           <span class="episode-tag">Классика</span>
         </div>
-        <div class="episode-info" id="ep-month">
+        <div class="episode-info" id="ep-1">
           <h3>Работник месяца</h3>
           <p class="episode-meta">Сезон 1, Эпизод 2</p>
           <p>Спанч Боб изо всех сил старается получить звание работника месяца, но Сквиртвард не облегчает задачу.</p>
           <span class="episode-tag">Крабсбургеры</span>
         </div>
-        <div class="episode-info" id="ep-band">
+        <div class="episode-info" id="ep-2">
           <h3>Оркестр недоумков</h3>
           <p class="episode-meta">Сезон 2, Эпизод 15</p>
           <p>Спанч Боб пытается собрать оркестр для выступления, но музыканты из Бикини Боттом не самые талантливые.</p>
           <span class="episode-tag">Музыка</span>
         </div>
-        <div class="episode-info" id="ep-chocolate">
+        <div class="episode-info" id="ep-3">
           <h3>Шоколад с орешками</h3>
           <p class="episode-meta">Сезон 3, Эпизод 2</p>
           <p>Спанч Боб и Патрик пытаются продать шоколадные батончики, но всё идёт не по плану.</p>
@@ -138,22 +139,23 @@
       <p class="section-desc">Нажми на фразу, чтобы «услышать» её.</p>
 
       <div class="quotes-grid">
-        <div class="quote-card" data-voice="spongebob">
+        <!-- Добавил ID для карточек, чтобы скрипт их точно нашел -->
+        <div class="quote-card" id="quote-0">
           <p class="quote-text">«Я готов! Я готов!»</p>
           <span class="quote-author">— Спанч Боб</span>
           <span class="quote-play">▶</span>
         </div>
-        <div class="quote-card" data-voice="patrick">
+        <div class="quote-card" id="quote-1">
           <p class="quote-text">«Нужно пойти сдаться!»</p>
           <span class="quote-author">— Патрик</span>
           <span class="quote-play">▶</span>
         </div>
-        <div class="quote-card" data-voice="squidward">
+        <div class="quote-card" id="quote-2">
           <p class="quote-text">«Какой же идиот в три часа ночи ест?!»</p>
           <span class="quote-author">— Сквиртвард</span>
           <span class="quote-play">▶</span>
         </div>
-        <div class="quote-card" data-voice="mrkrabs">
+        <div class="quote-card" id="quote-3">
           <p class="quote-text">«Я люблю деньги!»</p>
           <span class="quote-author">— Мистер Крабс</span>
           <span class="quote-play">▶</span>
@@ -236,12 +238,13 @@
       </div>
     </footer>
 
-    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ГАЛЕРЕИ -->
+    <!-- МОДАЛЬНОЕ ОКНО -->
     <div class="modal" id="modal">
       <span class="close-modal" id="closeModal">&times;</span>
       <img class="modal-content" id="modalImg" alt="Увеличенное изображение" />
     </div>
 
-    <script src="script.js"></script>
+    <!-- ВАЖНО: ?v=2 ОЧИСТИТ КЭШ ТЕЛЕФОНА -->
+    <script src="script.js?v=2"></script>
   </body>
 </html>
