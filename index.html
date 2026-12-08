@@ -24,11 +24,18 @@
       <nav class="nav">
         <a href="#about">О персонаже</a>
         <a href="#gallery">Галерея</a>
-        <a href="#features">Особенности</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#episodes">Эпизоды</a>
+        <a href="#quotes">Фразы</a>
+        <a href="#quiz">Викторина</a>
+        <a href="#contacts">Поддержка</a>
       </nav>
-      <div class="burger" id="burger">
-        <span></span><span></span><span></span>
+      <div class="header-controls">
+        <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+          🌙
+        </button>
+        <div class="burger" id="burger">
+          <span></span><span></span><span></span>
+        </div>
       </div>
     </header>
 
@@ -90,6 +97,97 @@
       </div>
     </section>
 
+    <!-- ЭПИЗОДЫ С ВЫБОРОМ -->
+    <section id="episodes" class="section">
+      <p class="section-subtitle">ЛЮБИМЫЕ СЕРИИ</p>
+      <h2>Культовые эпизоды</h2>
+      <p class="section-desc">Выбери эпизод, чтобы узнать о нём больше.</p>
+
+      <div class="episode-selector" id="episodeSelector">
+        <button class="episode-btn active" data-episode="pizza">Пицца для доставки</button>
+        <button class="episode-btn" data-episode="month">Работник месяца</button>
+        <button class="episode-btn" data-episode="band">Оркестр недоумков</button>
+        <button class="episode-btn" data-episode="chocolate">Шоколад с орешками</button>
+      </div>
+
+      <div class="episode-display" id="episodeDisplay">
+        <div class="episode-info active" id="ep-pizza">
+          <h3>Пицца для доставки</h3>
+          <p class="episode-meta">Сезон 1, Эпизод 1</p>
+          <p>Спанч Боб и Сквиртвард отправляются в долгую поездку, чтобы доставить пиццу. Классика, с которой всё началось.</p>
+          <span class="episode-tag">Классика</span>
+        </div>
+        <div class="episode-info" id="ep-month">
+          <h3>Работник месяца</h3>
+          <p class="episode-meta">Сезон 1, Эпизод 2</p>
+          <p>Спанч Боб изо всех сил старается получить звание работника месяца, но Сквиртвард не облегчает задачу.</p>
+          <span class="episode-tag">Крабсбургеры</span>
+        </div>
+        <div class="episode-info" id="ep-band">
+          <h3>Оркестр недоумков</h3>
+          <p class="episode-meta">Сезон 2, Эпизод 15</p>
+          <p>Спанч Боб пытается собрать оркестр для выступления, но музыканты из Бикини Боттом не самые талантливые.</p>
+          <span class="episode-tag">Музыка</span>
+        </div>
+        <div class="episode-info" id="ep-chocolate">
+          <h3>Шоколад с орешками</h3>
+          <p class="episode-meta">Сезон 3, Эпизод 2</p>
+          <p>Спанч Боб и Патрик пытаются продать шоколадные батончики, но всё идёт не по плану.</p>
+          <span class="episode-tag">Патрик</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФРАЗЫ (ГОЛОСА) -->
+    <section id="quotes" class="section">
+      <p class="section-subtitle">ГОЛОСА БИКИНИ БОТТОМ</p>
+      <h2>Культовые фразы</h2>
+      <p class="section-desc">Нажми на фразу, чтобы «услышать» её.</p>
+
+      <div class="quotes-grid">
+        <div class="quote-card" data-voice="spongebob">
+          <p class="quote-text">«Я готов! Я готов!»</p>
+          <span class="quote-author">— Спанч Боб</span>
+          <span class="quote-play">▶</span>
+        </div>
+        <div class="quote-card" data-voice="patrick">
+          <p class="quote-text">«Нужно пойти сдаться!»</p>
+          <span class="quote-author">— Патрик</span>
+          <span class="quote-play">▶</span>
+        </div>
+        <div class="quote-card" data-voice="squidward">
+          <p class="quote-text">«Какой же идиот в три часа ночи ест?!»</p>
+          <span class="quote-author">— Сквиртвард</span>
+          <span class="quote-play">▶</span>
+        </div>
+        <div class="quote-card" data-voice="mrkrabs">
+          <p class="quote-text">«Я люблю деньги!»</p>
+          <span class="quote-author">— Мистер Крабс</span>
+          <span class="quote-play">▶</span>
+        </div>
+      </div>
+      <p class="voice-hint">* Голоса воспроизводятся через синтез речи браузера (если поддерживается).</p>
+    </section>
+
+    <!-- ВИКТОРИНА (РАСШИРЕННАЯ) -->
+    <section id="quiz" class="section quiz-section">
+      <p class="section-subtitle">ИНТЕРАКТИВ</p>
+      <h2>Кто ты из Бикини Боттом?</h2>
+      <p class="section-desc">Ответь на 5 вопросов и узнай своего внутреннего персонажа.</p>
+
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-progress" id="quizProgress">Вопрос 1 из 5</div>
+        <div class="quiz-question" id="quizQuestion">Загрузка...</div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+      
+      <div class="quiz-result" id="quizResult" style="display: none;">
+        <h3 id="resultTitle"></h3>
+        <p id="resultDesc"></p>
+        <button class="btn" id="restartQuiz">Пройти заново</button>
+      </div>
+    </section>
+
     <!-- ОСОБЕННОСТИ -->
     <section id="features" class="section features-section">
       <div class="features-text">
@@ -103,12 +201,12 @@
       </div>
     </section>
 
-    <!-- ФОРМА -->
+    <!-- ПОДДЕРЖКА (бывшая форма) -->
     <section id="contacts" class="section form-section">
       <div class="form-text">
-        <p class="section-subtitle">ФОРМА ОБРАТНОЙ СВЯЗИ</p>
-        <h2>Написать в<br />Бикини Боттом</h2>
-        <p class="section-desc">Сообщение обязательно доплывёт до ананаса.</p>
+        <p class="section-subtitle">ПОДДЕРЖКА</p>
+        <h2>Написать в<br />поддержку</h2>
+        <p class="section-desc">Возникли вопросы или проблемы с сайтом? Напиши нам — сообщение доплывёт до ананаса.</p>
       </div>
 
       <form
@@ -133,7 +231,7 @@
           <label>СООБЩЕНИЕ</label>
           <textarea
             name="message"
-            placeholder="Писать спанч бобу здесь"
+            placeholder="Опиши свою проблему или вопрос"
             rows="3"
             required
           ></textarea>
@@ -142,14 +240,21 @@
       </form>
     </section>
 
-    <!-- ПОДВАЛ -->
+    <!-- ПОДВАЛ С ССЫЛКОЙ НА RUTUBE -->
     <footer class="footer">
-      <div class="logo">
-        <span class="logo-icon">СБ</span>
-        <span class="logo-text">СПАНЧ БОБ</span>
+      <div class="footer-top">
+        <div class="logo">
+          <span class="logo-icon">СБ</span>
+          <span class="logo-text">СПАНЧ БОБ</span>
+        </div>
+        <p>© 2026 Спанч боб</p>
+        <a href="#" class="to-top">Наверх ↑</a>
       </div>
-      <p>© 2026 Спанч боб</p>
-      <a href="#" class="to-top">Наверх ↑</a>
+      <div class="footer-bottom">
+        <a href="https://rutube.ru/channel/43549331/" target="_blank" rel="noopener" class="rutube-link">
+          📺 Смотреть все серии на RUTUBE →
+        </a>
+      </div>
     </footer>
 
     <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ГАЛЕРЕИ -->
