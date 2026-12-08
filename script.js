@@ -52,55 +52,34 @@ window.addEventListener('load', () => {
         });
     }
 
-    // ==========================================
-    // 5. ОЗВУЧКА ФРАЗ (С ОБХОДОМ БЛОКИРОВКИ iOS/ANDROID)
-    // ==========================================
-    const audioPlayer = new Audio(); // Создаем один плеер на весь сайт
-    let isAudioUnlocked = false;
-
-    // Функция разблокировки
+    // 5. ОЗВУЧКА ФРАЗ (ТОЛЬКО MP3, БЕЗ РОБОТА)
+    const audioPlayer = new Audio();
+    
+    // Разблокировка звука для iOS/Android (играем пустоту при первом клике)
     const unlockAudio = () => {
-        if (isAudioUnlocked) return;
-        
-        // Играем пустой звук, чтобы браузер дал разрешение
-        audioPlayer.play().then(() => {
-            audioPlayer.pause();
-            isAudioUnlocked = true;
-            console.log("Звук разблокирован!");
-        }).catch(() => {
-            // Если браузер все еще тупит, просто ставим флаг, 
-            // так как вызов был внутри клика
-            isAudioUnlocked = true;
-        });
-        
-        // Удаляем обработчики, чтобы не срабатывали постоянно
+        audioPlayer.play().catch(() => {});
         document.removeEventListener('touchstart', unlockAudio);
         document.removeEventListener('click', unlockAudio);
     };
+    document.addEventListener('touchstart', unlockAudio);
+    document.addEventListener('click', unlockAudio);
 
-    // Вешаем разблокировку на первый клик или тап в любом месте экрана
-    document.addEventListener('touchstart', unlockAudio, { once: true });
-    document.addEventListener('click', unlockAudio, { once: true });
-
-    // Обработка кликов по карточкам фраз
     document.querySelectorAll('.quote-card').forEach(card => {
         card.addEventListener('click', (e) => {
-            e.preventDefault(); // Защита от скролла
+            e.preventDefault();
+            
             const audioSrc = card.getAttribute('data-audio');
             if (!audioSrc) return;
 
-            // Визуальный эффект
             card.classList.add('speaking');
             setTimeout(() => card.classList.remove('speaking'), 1000);
 
-            // Подставляем ссылку и играем
+            // Включаем файл
             audioPlayer.src = audioSrc;
             audioPlayer.currentTime = 0;
-            audioPlayer.volume = 1; // Врубаем на полную
-            
             audioPlayer.play().catch(error => {
                 console.error("Ошибка аудио:", error);
-                alert("Телефон блокирует звук. Убедись, что сбоку на iPhone не включен режим вибрации (оранжевая полоска), и попробуй нажать еще раз.");
+                alert("Файл не найден или звук заблокирован. Проверь путь: " + audioSrc);
             });
         });
     });
