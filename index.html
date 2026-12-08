@@ -21,7 +21,7 @@
         <span class="logo-icon">СБ</span>
         <span class="logo-text">СПАНЧ БОБ</span>
       </div>
-      <nav class="nav">
+      <nav class="nav" id="nav">
         <a href="#about">О персонаже</a>
         <a href="#gallery">Галерея</a>
         <a href="#episodes">Эпизоды</a>
@@ -29,17 +29,12 @@
         <a href="#quiz">Викторина</a>
         <a href="#contacts">Поддержка</a>
       </nav>
-      <div class="header-controls">
-        <button class="theme-toggle" id="themeToggle" title="Сменить тему">
-          🌙
-        </button>
-        <div class="burger" id="burger">
-          <span></span><span></span><span></span>
-        </div>
+      <div class="burger" id="burger">
+        <span></span><span></span><span></span>
       </div>
     </header>
 
-    <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <!-- ГЛАВНЫЙ ЭКРАН -->
     <section class="hero">
       <div class="hero-content">
         <p class="subtitle">ГЛАВНЫЙ ОПТИМИСТ БИКИНИ БОТТОМ</p>
@@ -65,9 +60,7 @@
         <div class="card">
           <span class="card-num">01</span>
           <h3>Дом-ананас</h3>
-          <p>
-            Живет на Конк-стрит, 124 — в самом узнаваемом доме Бикини Боттом.
-          </p>
+          <p>Живет на Конк-стрит, 124 — в самом узнаваемом доме Бикини Боттом.</p>
         </div>
         <div class="card">
           <span class="card-num">02</span>
@@ -97,7 +90,7 @@
       </div>
     </section>
 
-    <!-- ЭПИЗОДЫ С ВЫБОРОМ -->
+    <!-- ЭПИЗОДЫ -->
     <section id="episodes" class="section">
       <p class="section-subtitle">ЛЮБИМЫЕ СЕРИИ</p>
       <h2>Культовые эпизоды</h2>
@@ -138,7 +131,7 @@
       </div>
     </section>
 
-    <!-- ФРАЗЫ (ГОЛОСА) -->
+    <!-- ФРАЗЫ -->
     <section id="quotes" class="section">
       <p class="section-subtitle">ГОЛОСА БИКИНИ БОТТОМ</p>
       <h2>Культовые фразы</h2>
@@ -166,10 +159,10 @@
           <span class="quote-play">▶</span>
         </div>
       </div>
-      <p class="voice-hint">* Голоса воспроизводятся через синтез речи браузера (если поддерживается).</p>
+      <p class="voice-hint">* Голоса воспроизводятся через синтез речи браузера.</p>
     </section>
 
-    <!-- ВИКТОРИНА (РАСШИРЕННАЯ) -->
+    <!-- ВИКТОРИНА -->
     <section id="quiz" class="section quiz-section">
       <p class="section-subtitle">ИНТЕРАКТИВ</p>
       <h2>Кто ты из Бикини Боттом?</h2>
@@ -201,7 +194,7 @@
       </div>
     </section>
 
-    <!-- ПОДДЕРЖКА (бывшая форма) -->
+    <!-- ПОДДЕРЖКА -->
     <section id="contacts" class="section form-section">
       <div class="form-text">
         <p class="section-subtitle">ПОДДЕРЖКА</p>
@@ -209,38 +202,24 @@
         <p class="section-desc">Возникли вопросы или проблемы с сайтом? Напиши нам — сообщение доплывёт до ананаса.</p>
       </div>
 
-      <form
-        class="contact-form"
-        action="https://formspree.io/f/xaeordly"
-        method="POST"
-      >
+      <form class="contact-form" action="https://formspree.io/f/xaeordly" method="POST">
         <div class="input-group">
           <label>ИМЯ</label>
           <input type="text" name="name" placeholder="Имя" required />
         </div>
         <div class="input-group">
           <label>EMAIL</label>
-          <input
-            type="email"
-            name="email"
-            placeholder="tvoyapochta@gmail.com"
-            required
-          />
+          <input type="email" name="email" placeholder="tvoyapochta@gmail.com" required />
         </div>
         <div class="input-group full-width">
           <label>СООБЩЕНИЕ</label>
-          <textarea
-            name="message"
-            placeholder="Опиши свою проблему или вопрос"
-            rows="3"
-            required
-          ></textarea>
+          <textarea name="message" placeholder="Опиши свою проблему или вопрос" rows="3" required></textarea>
         </div>
         <button type="submit" class="btn">Отправить →</button>
       </form>
     </section>
 
-    <!-- ПОДВАЛ С ССЫЛКОЙ НА RUTUBE -->
+    <!-- ПОДВАЛ -->
     <footer class="footer">
       <div class="footer-top">
         <div class="logo">
@@ -260,7 +239,7 @@
     <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ГАЛЕРЕИ -->
     <div class="modal" id="modal">
       <span class="close-modal" id="closeModal">&times;</span>
-      <img class="modal-content" id="modalImg" />
+      <img class="modal-content" id="modalImg" alt="Увеличенное изображение" />
     </div>
 
     <script src="script.js"></script>
