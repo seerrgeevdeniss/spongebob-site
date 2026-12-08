@@ -4,15 +4,18 @@
     box-sizing: border-box;
 }
 
-/* Темная тема (Глубины океана) */
 :root {
-    --bg-color: #0a192f; /* Темно-синий */
+    --bg-color: #0a192f;
     --text-color: #e6f1ff;
-    --accent-color: #64ffda; /* Неоновый бирюзовый */
-    --white: #112240; /* Цвет карточек */
+    --accent-color: #64ffda;
+    --white: #112240;
     --border-color: #233554;
     --card-bg: rgba(17, 34, 64, 0.7);
     --hover-bg: #2a4066;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -24,7 +27,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Шапка */
+/* --- ШАПКА --- */
 .header {
     display: flex;
     justify-content: space-between;
@@ -48,7 +51,7 @@ body {
 .burger { display: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 5px; z-index: 101; }
 .burger span { width: 25px; height: 3px; background: var(--text-color); transition: 0.3s; display: block; }
 
-/* Hero */
+/* --- HERO --- */
 .hero {
     display: flex;
     align-items: center;
@@ -84,26 +87,34 @@ body {
 .hero-image { flex: 1; }
 .hero-image img { width: 100%; border-radius: 20px; object-fit: cover; border: 1px solid var(--border-color); }
 
-/* Секции */
-.section { padding: 60px 40px; text-align: center; background: var(--white); margin: 20px 40px; border-radius: 20px; border: 1px solid var(--border-color); }
+/* --- СЕКЦИИ --- */
+.section { 
+    padding: 60px 40px; 
+    text-align: center; 
+    background: var(--white); 
+    margin: 20px 40px; 
+    border-radius: 20px; 
+    border: 1px solid var(--border-color); 
+    scroll-margin-top: 90px; /* Отступ для плавного скролла под шапку */
+}
 .section-subtitle { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: #8892b0; margin-bottom: 15px; }
 .section h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; color: var(--text-color); line-height: 1.2; }
 .section-desc { font-size: 1.1rem; color: #a8b2d1; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
 
-/* Карточки */
+/* --- КАРТОЧКИ --- */
 .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
 .card { padding: 30px; border: 1px solid var(--border-color); border-radius: 15px; background: var(--card-bg); transition: 0.3s; }
 .card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
-.card-num { font-size: 12px; color: #64ffda; font-weight: 700; display: block; margin-bottom: 20px; }
+.card-num { font-size: 12px; color: var(--accent-color); font-weight: 700; display: block; margin-bottom: 20px; }
 .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
 .card p { color: #8892b0; font-size: 0.95rem; }
 
-/* Галерея */
+/* --- ГАЛЕРЕЯ --- */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .gallery-img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; cursor: pointer; transition: 0.3s; border: 1px solid var(--border-color); }
 .gallery-img:hover { transform: scale(1.02); border-color: var(--accent-color); }
 
-/* Эпизоды */
+/* --- ЭПИЗОДЫ --- */
 .episode-selector { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
 .episode-btn { padding: 10px 20px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); border-radius: 30px; cursor: pointer; font-family: inherit; font-weight: 600; transition: 0.3s; text-align: center; }
 .episode-btn:hover { border-color: var(--accent-color); }
@@ -118,7 +129,7 @@ body {
 .episode-tag { display: inline-block; background: rgba(100, 255, 218, 0.1); padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: var(--accent-color); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Фразы */
+/* --- ФРАЗЫ --- */
 .quotes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 800px; margin: 0 auto 20px; }
 .quote-card { position: relative; padding: 25px; border: 1px solid var(--border-color); border-radius: 15px; background: var(--card-bg); cursor: pointer; text-align: left; transition: 0.3s; }
 .quote-card:hover { border-color: var(--accent-color); transform: translateY(-3px); }
@@ -130,7 +141,7 @@ body {
 @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.2); } }
 .voice-hint { font-size: 0.8rem; color: #8892b0; margin-top: 10px; }
 
-/* Викторина */
+/* --- ВИКТОРИНА --- */
 .quiz-container { max-width: 600px; margin: 0 auto; text-align: left; background: var(--card-bg); padding: 30px; border-radius: 15px; border: 1px solid var(--border-color); }
 .quiz-progress { font-size: 0.9rem; color: var(--accent-color); margin-bottom: 15px; font-weight: 600; }
 .quiz-question { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
@@ -141,14 +152,14 @@ body {
 .quiz-result h3 { font-size: 2rem; margin-bottom: 15px; color: var(--accent-color); }
 .quiz-result p { font-size: 1.1rem; margin-bottom: 25px; color: #a8b2d1; }
 
-/* Особенности */
+/* --- ОСОБЕННОСТИ --- */
 .features-section { display: flex; gap: 40px; text-align: left; align-items: center; }
 .features-text { flex: 1; }
 .features-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .feature-item { padding: 20px; border: 1px solid var(--border-color); border-radius: 10px; font-weight: 600; display: flex; align-items: center; gap: 10px; background: var(--card-bg); }
 .feature-item span { font-size: 12px; color: var(--accent-color); }
 
-/* Форма */
+/* --- ФОРМА --- */
 .form-section { display: flex; gap: 40px; text-align: left; }
 .form-text { flex: 1; }
 .contact-form { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -160,7 +171,7 @@ body {
 .input-group input::placeholder, .input-group textarea::placeholder { color: #4a5d78; }
 .contact-form .btn { grid-column: span 2; justify-self: start; margin-top: 20px; }
 
-/* Футер */
+/* --- ФУТЕР --- */
 .footer { display: flex; flex-direction: column; padding: 30px 40px; margin: 20px 40px; background: var(--white); border-radius: 20px; border: 1px solid var(--border-color); }
 .footer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .footer-top p { font-size: 14px; color: #8892b0; }
@@ -170,16 +181,15 @@ body {
 .rutube-link { display: inline-block; color: var(--accent-color); font-weight: 700; text-decoration: none; padding: 10px 20px; border-radius: 10px; transition: 0.3s; }
 .rutube-link:hover { background: rgba(100, 255, 218, 0.1); }
 
-/* Модальное окно */
+/* --- МОДАЛКА --- */
 .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(10, 25, 47, 0.95); justify-content: center; align-items: center; padding: 20px; }
 .modal-content { max-width: 100%; max-height: 90vh; border-radius: 10px; object-fit: contain; border: 2px solid var(--border-color); }
 .close-modal { position: absolute; top: 15px; right: 25px; color: var(--accent-color); font-size: 40px; font-weight: bold; cursor: pointer; line-height: 1; }
 
 /* =========================================
-   АДАПТАЦИЯ ПОД МОБИЛКИ И ПЛАНШЕТЫ
+   АДАПТАЦИЯ
    ========================================= */
 
-/* Планшеты */
 @media (max-width: 1024px) {
     .hero { flex-direction: column; text-align: center; padding: 40px 20px; }
     .hero h1 { font-size: 4rem; }
@@ -190,10 +200,10 @@ body {
     .contact-form { text-align: left; }
 }
 
-/* Телефоны */
 @media (max-width: 768px) {
-    /* Шапка и меню */
     .header { padding: 15px 20px; }
+    
+    /* Меню */
     .nav { 
         display: none; 
         position: absolute; 
@@ -212,18 +222,14 @@ body {
     .nav a:last-child { border-bottom: none; }
     .burger { display: flex; }
 
-    /* Отступы */
-    .hero, .section, .footer { margin: 10px; padding: 30px 15px; }
-    
-    /* Шрифты */
+    /* Отступы и размеры */
+    .hero, .section, .footer { margin: 10px; padding: 30px 15px; scroll-margin-top: 70px; }
     .hero h1 { font-size: 2.8rem; }
     .section h2 { font-size: 1.8rem; margin-bottom: 15px; }
     .section-desc { font-size: 1rem; margin-bottom: 25px; }
     
-    /* Сетки в одну колонку */
+    /* Сетки в 1 колонку */
     .cards-grid, .gallery-grid, .features-grid, .contact-form { grid-template-columns: 1fr; }
-    
-    /* Галерея */
     .gallery-img { height: 200px; }
     
     /* Эпизоды */
@@ -243,15 +249,12 @@ body {
     .quiz-result { padding: 30px 15px; }
     .quiz-result h3 { font-size: 1.5rem; }
     
-    /* Форма */
+    /* Форма и футер */
     .full-width, .contact-form .btn { grid-column: span 1; }
     .contact-form .btn { width: 100%; }
-    
-    /* Футер */
     .footer-top { flex-direction: column; gap: 15px; text-align: center; }
 }
 
-/* Очень маленькие телефоны */
 @media (max-width: 400px) {
     .hero h1 { font-size: 2.3rem; }
     .logo-text { display: none; }

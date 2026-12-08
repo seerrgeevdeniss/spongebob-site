@@ -1,17 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
+    
     // 1. Бургер-меню
     const burger = document.getElementById('burger');
     const nav = document.getElementById('nav');
-
     if (burger && nav) {
         burger.addEventListener('click', () => {
             nav.classList.toggle('active');
         });
-
         document.querySelectorAll('.nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                nav.classList.remove('active');
-            });
+            link.addEventListener('click', () => nav.classList.remove('active'));
         });
     }
 
@@ -20,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
-            
             const target = document.querySelector(targetId);
             if (target) {
                 e.preventDefault();
@@ -33,41 +29,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('modal');
     const modalImg = document.getElementById('modalImg');
     const closeModal = document.getElementById('closeModal');
-    const galleryImages = document.querySelectorAll('.gallery-img');
-
     if (modal && modalImg) {
-        galleryImages.forEach(img => {
+        document.querySelectorAll('.gallery-img').forEach(img => {
             img.addEventListener('click', function() {
                 modal.style.display = 'flex';
                 modalImg.src = this.src;
             });
         });
+        if (closeModal) closeModal.addEventListener('click', () => modal.style.display = 'none');
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    }
 
-        closeModal.addEventListener('click', () => { modal.style.display = 'none'; });
-        modal.addEventListener('click', (e) => { 
-            if (e.target === modal) modal.style.display = 'none'; 
+    // 4. Выбор эпизодов
+    const episodeBtns = document.querySelectorAll('.episode-btn');
+    const episodeInfos = document.querySelectorAll('.episode-info');
+    if (episodeBtns.length > 0) {
+        episodeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                episodeBtns.forEach(b => b.classList.remove('active'));
+                episodeInfos.forEach(info => info.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const targetId = 'ep-' + btn.getAttribute('data-episode');
+                const targetInfo = document.getElementById(targetId);
+                if (targetInfo) targetInfo.classList.add('active');
+            });
         });
     }
 
-    // 4. Эпизоды
-    const episodeBtns = document.querySelectorAll('.episode-btn');
-    const episodeInfos = document.querySelectorAll('.episode-info');
-
-    episodeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            episodeBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            episodeInfos.forEach(info => info.classList.remove('active'));
-            
-            const targetId = 'ep-' + btn.dataset.episode;
-            const targetInfo = document.getElementById(targetId);
-            if (targetInfo) targetInfo.classList.add('active');
-        });
-    });
-
-    // 5. Фразы (Web Speech API)
-    const quoteCards = document.querySelectorAll('.quote-card');
+    // 5. ОЗВУЧКА ФРАЗ (ИСПРАВЛЕНА ДЛЯ МОБИЛОК)
     const voices = {
         spongebob: { text: 'Я готов! Я готов!', pitch: 1.5, rate: 1.2 },
         patrick: { text: 'Нужно пойти сдаться!', pitch: 0.8, rate: 0.9 },
@@ -75,27 +65,59 @@ document.addEventListener('DOMContentLoaded', () => {
         mrkrabs: { text: 'Я люблю деньги!', pitch: 1.1, rate: 0.7 }
     };
 
-    quoteCards.forEach(card => {
+    // Проверяем поддержку API
+    const synth = window.speechSynthesis;
+    let russianVoice = null;
+
+    // Ищем русский голос (в мобильных браузерах голоса грузятся асинхронно)
+    function loadVoices() {
+        const availableVoices = synth.getVoices();
+        russianVoice = availableVoices.find(voice => voice.lang.includes('ru'));
+    }
+
+    if (synth) {
+        synth.onvoiceschanged = loadVoices;
+        loadVoices(); // Пытаемся загрузить сразу
+    }
+
+    // Обработчик клика по фразе
+    document.querySelectorAll('.quote-card').forEach(card => {
         card.addEventListener('click', () => {
-            const voiceType = card.dataset.voice;
+            const voiceType = card.getAttribute('data-voice');
             const voiceData = voices[voiceType];
-            if (!voiceData) return;
             
+            if (!voiceData) return;
+
+            // Визуальный эффект
             card.classList.add('speaking');
             setTimeout(() => card.classList.remove('speaking'), 1500);
             
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); // Останавливаем предыдущую
+            if (synth) {
+                // На телефонах важно ОСТАНОВИТЬ предыдущую речь перед новой
+                synth.cancel();
+                
                 const utterance = new SpeechSynthesisUtterance(voiceData.text);
                 utterance.lang = 'ru-RU';
                 utterance.pitch = voiceData.pitch;
                 utterance.rate = voiceData.rate;
-                window.speechSynthesis.speak(utterance);
+                
+                // Привязываем русский голос, если он найден
+                if (russianVoice) {
+                    utterance.voice = russianVoice;
+                }
+                
+                // Небольшая задержка (10мс) нужна, чтобы мобильный браузер успел прогрузить cancel()
+                setTimeout(() => {
+                    synth.speak(utterance);
+                }, 10);
+            } else {
+                // Если синтез вообще не поддерживается
+                alert('Ваш браузер не поддерживает озвучку. Попробуйте открыть сайт в Chrome или Safari.');
             }
         });
     });
 
-    // 6. ВИКТОРИНА (ИСПРАВЛЕНА)
+    // 6. ВИКТОРИНА
     const quizData = [
         {
             question: "Как ты обычно начинаешь свой день?",
@@ -152,9 +174,6 @@ document.addEventListener('DOMContentLoaded', () => {
         plankton: { title: "Ты — Планктон! 🦠", desc: "Ты амбициозный гений с большими планами." }
     };
 
-    let currentQuestion = 0;
-    let userAnswers = [];
-
     const quizContainer = document.getElementById('quizContainer');
     const quizProgress = document.getElementById('quizProgress');
     const quizQuestion = document.getElementById('quizQuestion');
@@ -162,69 +181,68 @@ document.addEventListener('DOMContentLoaded', () => {
     const quizResult = document.getElementById('quizResult');
     const resultTitle = document.getElementById('resultTitle');
     const resultDesc = document.getElementById('resultDesc');
-    const restartQuiz = document.getElementById('restartQuiz');
+    const restartBtn = document.getElementById('restartQuiz');
 
-    function loadQuestion() {
-        if (!quizData[currentQuestion]) return; // Защита
-        
-        const q = quizData[currentQuestion];
-        quizProgress.textContent = `Вопрос ${currentQuestion + 1} из ${quizData.length}`;
-        quizQuestion.textContent = q.question;
-        quizOptions.innerHTML = '';
-        
-        q.options.forEach(option => {
-            const btn = document.createElement('button');
-            btn.className = 'quiz-btn';
-            btn.textContent = option.text;
-            btn.onclick = () => selectAnswer(option.type);
-            quizOptions.appendChild(btn);
-        });
-    }
-
-    function selectAnswer(type) {
-        userAnswers.push(type);
-        currentQuestion++;
-        
-        if (currentQuestion < quizData.length) {
-            loadQuestion();
-        } else {
-            showResult();
-        }
-    }
-
-    function showResult() {
-        quizContainer.style.display = 'none';
-        quizResult.style.display = 'block';
-        
-        const counts = {};
-        let maxCount = 0;
-        let winType = '';
-        
-        userAnswers.forEach(type => {
-            counts[type] = (counts[type] || 0) + 1;
-            if (counts[type] > maxCount) {
-                maxCount = counts[type];
-                winType = type;
-            }
-        });
-        
-        const result = characters[winType] || characters.spongebob;
-        resultTitle.textContent = result.title;
-        resultDesc.textContent = result.desc;
-    }
-
-    if (restartQuiz) {
-        restartQuiz.addEventListener('click', () => {
-            currentQuestion = 0;
-            userAnswers = [];
-            quizResult.style.display = 'none';
-            quizContainer.style.display = 'block';
-            loadQuestion();
-        });
-    }
-
-    // Запуск викторины
     if (quizContainer && quizQuestion) {
+        let currentQuestion = 0;
+        let userAnswers = [];
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            if (!q) return;
+            
+            if (quizProgress) quizProgress.textContent = `Вопрос ${currentQuestion + 1} из ${quizData.length}`;
+            quizQuestion.textContent = q.question;
+            quizOptions.innerHTML = '';
+            
+            q.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => {
+                    userAnswers.push(option.type);
+                    currentQuestion++;
+                    if (currentQuestion < quizData.length) {
+                        loadQuestion();
+                    } else {
+                        showResult();
+                    }
+                };
+                quizOptions.appendChild(btn);
+            });
+        }
+
+        function showResult() {
+            quizContainer.style.display = 'none';
+            if (quizResult) quizResult.style.display = 'block';
+            
+            const counts = {};
+            let maxCount = 0;
+            let winType = '';
+            
+            userAnswers.forEach(type => {
+                counts[type] = (counts[type] || 0) + 1;
+                if (counts[type] > maxCount) {
+                    maxCount = counts[type];
+                    winType = type;
+                }
+            });
+            
+            const result = characters[winType] || characters.spongebob;
+            if (resultTitle) resultTitle.textContent = result.title;
+            if (resultDesc) resultDesc.textContent = result.desc;
+        }
+
+        if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+                currentQuestion = 0;
+                userAnswers = [];
+                if (quizResult) quizResult.style.display = 'none';
+                quizContainer.style.display = 'block';
+                loadQuestion();
+            });
+        }
+
         loadQuestion();
     }
 });
