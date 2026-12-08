@@ -59,47 +59,24 @@ window.addEventListener('load', () => {
         });
     }
 
-    // 5. Озвучка фраз (ЖЕСТКАЯ ФИКСАЦИЯ ДЛЯ МОБИЛОК)
-    const synth = window.speechSynthesis;
-    const phrases = [
-        { text: 'Я готов! Я готов!', pitch: 1.5, rate: 1.2 },
-        { text: 'Нужно пойти сдаться!', pitch: 0.8, rate: 0.9 },
-        { text: 'Какой же идиот в три часа ночи ест?!', pitch: 0.9, rate: 0.8 },
-        { text: 'Я люблю деньги!', pitch: 1.1, rate: 0.7 }
-    ];
-
-    if (synth) {
-        // В мобильных браузерах голоса подгружаются асинхронно. 
-        // Мы просто вызываем getVoices(), чтобы запустить этот процесс.
-        synth.getVoices(); 
-    }
-
-    document.querySelectorAll('.quote-card').forEach((card, index) => {
+       // 5. Озвучка фраз (РЕАЛЬНЫЕ АУДИОФАЙЛЫ)
+       document.querySelectorAll('.quote-card').forEach(card => {
         card.addEventListener('click', () => {
-            if (!synth) {
-                alert('Ваш браузер не поддерживает озвучку.');
-                return;
-            }
-
-            // Визуальный эффект
+            // Визуальный эффект (пульсация кнопки)
             card.classList.add('speaking');
             setTimeout(() => card.classList.remove('speaking'), 1000);
 
-            const phrase = phrases[index];
-            if (!phrase) return;
+            const audioSrc = card.getAttribute('data-audio');
+            if (!audioSrc) return;
 
-            // Принудительно очищаем очередь
-            synth.cancel();
-
-            const utterance = new SpeechSynthesisUtterance(phrase.text);
-            utterance.lang = 'ru-RU';
-            utterance.pitch = phrase.pitch;
-            utterance.rate = phrase.rate;
-
-            // На мобильных очень важно подождать чуть-чуть после cancel()
-            setTimeout(() => {
-                synth.speak(utterance);
-            }, 100);
+            // Создаем объект аудио и включаем
+            const audio = new Audio(audioSrc);
+            
+            // Воспроизводим (с защитой от ошибок)
+            audio.play().catch(error => {
+                console.error("Ошибка воспроизведения (файл не найден или заблокирован):", error);
+                alert("Аудиофайл не найден. Убедись, что он лежит в папке audio и называется правильно.");
+            });
         });
     });
 
