@@ -172,14 +172,67 @@ body {
 .contact-form .btn { grid-column: span 2; justify-self: start; margin-top: 20px; }
 
 /* --- ФУТЕР --- */
-.footer { display: flex; flex-direction: column; padding: 30px 40px; margin: 20px 40px; background: var(--white); border-radius: 20px; border: 1px solid var(--border-color); }
-.footer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.footer-top p { font-size: 14px; color: #8892b0; }
-.to-top { text-decoration: none; color: var(--text-color); font-weight: 700; font-size: 14px; transition: 0.3s; }
-.to-top:hover { color: var(--accent-color); }
-.footer-bottom { border-top: 1px solid var(--border-color); padding-top: 20px; text-align: center; }
-.rutube-link { display: inline-block; color: var(--accent-color); font-weight: 700; text-decoration: none; padding: 10px 20px; border-radius: 10px; transition: 0.3s; }
-.rutube-link:hover { background: rgba(100, 255, 218, 0.1); }
+.footer { 
+    display: flex; 
+    flex-direction: column; 
+    padding: 30px 40px; 
+    margin: 20px 40px; 
+    background: var(--white); 
+    border-radius: 20px; 
+    border: 1px solid var(--border-color); 
+}
+
+.footer-top { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+
+.footer-top p { 
+    font-size: 14px; 
+    color: #8892b0; 
+}
+
+.to-top { 
+    text-decoration: none; 
+    color: var(--text-color); 
+    font-weight: 700; 
+    font-size: 14px; 
+    transition: 0.3s; 
+}
+
+.to-top:hover { 
+    color: var(--accent-color); 
+}
+
+/* Новый блок для иконки */
+.footer-bottom { 
+    border-top: 1px solid var(--border-color); 
+    padding-top: 20px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Стили для иконки Rutube */
+.rutube-icon-link {
+    color: #8892b0; /* Серый цвет по умолчанию */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 50%;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+
+/* Эффект при наведении (подсвечивается бирюзовым, как акцент сайта) */
+.rutube-icon-link:hover {
+    color: var(--accent-color);
+    background: rgba(100, 255, 218, 0.1);
+    transform: scale(1.1); /* Легкое увеличение */
+}
 
 /* --- МОДАЛКА --- */
 .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(10, 25, 47, 0.95); justify-content: center; align-items: center; padding: 20px; }
