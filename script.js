@@ -1,4 +1,3 @@
-// Ждем полной загрузки страницы
 window.addEventListener('load', () => {
     
     // 1. Бургер-меню
@@ -11,7 +10,7 @@ window.addEventListener('load', () => {
         });
     }
 
-    // 2. Плавная прокрутка (дополнительно к CSS)
+    // 2. Плавная прокрутка
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
@@ -39,43 +38,69 @@ window.addEventListener('load', () => {
         modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
     }
 
-    // 4. Эпизоды (ИСПРАВЛЕНО)
+    // 4. Эпизоды
     const epBtns = document.querySelectorAll('.episode-btn');
     const epInfos = document.querySelectorAll('.episode-info');
-    
     if (epBtns.length > 0) {
         epBtns.forEach((btn, index) => {
             btn.addEventListener('click', () => {
-                // Убираем active у всех
                 epBtns.forEach(b => b.classList.remove('active'));
                 epInfos.forEach(info => info.classList.remove('active'));
-                
-                // Добавляем active текущей кнопке и блоку
                 btn.classList.add('active');
-                if (epInfos[index]) {
-                    epInfos[index].classList.add('active');
-                }
+                if (epInfos[index]) epInfos[index].classList.add('active');
             });
         });
     }
 
-       // 5. Озвучка фраз (РЕАЛЬНЫЕ АУДИОФАЙЛЫ)
-       document.querySelectorAll('.quote-card').forEach(card => {
-        card.addEventListener('click', () => {
-            // Визуальный эффект (пульсация кнопки)
-            card.classList.add('speaking');
-            setTimeout(() => card.classList.remove('speaking'), 1000);
+    // ==========================================
+    // 5. ОЗВУЧКА ФРАЗ (С ОБХОДОМ БЛОКИРОВКИ iOS/ANDROID)
+    // ==========================================
+    const audioPlayer = new Audio(); // Создаем один плеер на весь сайт
+    let isAudioUnlocked = false;
 
+    // Функция разблокировки
+    const unlockAudio = () => {
+        if (isAudioUnlocked) return;
+        
+        // Играем пустой звук, чтобы браузер дал разрешение
+        audioPlayer.play().then(() => {
+            audioPlayer.pause();
+            isAudioUnlocked = true;
+            console.log("Звук разблокирован!");
+        }).catch(() => {
+            // Если браузер все еще тупит, просто ставим флаг, 
+            // так как вызов был внутри клика
+            isAudioUnlocked = true;
+        });
+        
+        // Удаляем обработчики, чтобы не срабатывали постоянно
+        document.removeEventListener('touchstart', unlockAudio);
+        document.removeEventListener('click', unlockAudio);
+    };
+
+    // Вешаем разблокировку на первый клик или тап в любом месте экрана
+    document.addEventListener('touchstart', unlockAudio, { once: true });
+    document.addEventListener('click', unlockAudio, { once: true });
+
+    // Обработка кликов по карточкам фраз
+    document.querySelectorAll('.quote-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.preventDefault(); // Защита от скролла
             const audioSrc = card.getAttribute('data-audio');
             if (!audioSrc) return;
 
-            // Создаем объект аудио и включаем
-            const audio = new Audio(audioSrc);
+            // Визуальный эффект
+            card.classList.add('speaking');
+            setTimeout(() => card.classList.remove('speaking'), 1000);
+
+            // Подставляем ссылку и играем
+            audioPlayer.src = audioSrc;
+            audioPlayer.currentTime = 0;
+            audioPlayer.volume = 1; // Врубаем на полную
             
-            // Воспроизводим (с защитой от ошибок)
-            audio.play().catch(error => {
-                console.error("Ошибка воспроизведения (файл не найден или заблокирован):", error);
-                alert("Аудиофайл не найден. Убедись, что он лежит в папке audio и называется правильно.");
+            audioPlayer.play().catch(error => {
+                console.error("Ошибка аудио:", error);
+                alert("Телефон блокирует звук. Убедись, что сбоку на iPhone не включен режим вибрации (оранжевая полоска), и попробуй нажать еще раз.");
             });
         });
     });
@@ -137,14 +162,12 @@ window.addEventListener('load', () => {
     function showResult() {
         container.style.display = 'none';
         resultEl.style.display = 'block';
-        
         const counts = {};
         let max = 0, win = '';
         answers.forEach(v => {
             counts[v] = (counts[v] || 0) + 1;
             if (counts[v] > max) { max = counts[v]; win = v; }
         });
-
         const res = chars[win] || chars.spongebob;
         resultTitle.textContent = res.title;
         resultDesc.textContent = res.desc;
@@ -160,7 +183,5 @@ window.addEventListener('load', () => {
         });
     }
 
-    if (container && questionEl) {
-        renderQuiz();
-    }
+    if (container && questionEl) renderQuiz();
 });
