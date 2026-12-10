@@ -52,10 +52,9 @@ window.addEventListener('load', () => {
         });
     }
 
-    // 5. ОЗВУЧКА ФРАЗ (ТОЛЬКО MP3, БЕЗ РОБОТА)
+    // 5. фразы
     const audioPlayer = new Audio();
     
-    // Разблокировка звука для iOS/Android (играем пустоту при первом клике)
     const unlockAudio = () => {
         audioPlayer.play().catch(() => {});
         document.removeEventListener('touchstart', unlockAudio);
@@ -74,7 +73,6 @@ window.addEventListener('load', () => {
             card.classList.add('speaking');
             setTimeout(() => card.classList.remove('speaking'), 1000);
 
-            // Включаем файл
             audioPlayer.src = audioSrc;
             audioPlayer.currentTime = 0;
             audioPlayer.play().catch(error => {
